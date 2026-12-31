@@ -1,0 +1,20 @@
+name: MysteryKiller
+version: 1.0.0
+main: com.staticsmp.mysterykiller.MysteryKillerPlugin
+api-version: '1.21'
+description: Mystery Killer minigame events for Static SMP
+softdepend: [Multiverse-Core]
+commands:
+  event:
+    description: Mystery Killer event commands
+    usage: /event <join|leave|info|meeting|vote|start|stop|reload|pos>
+permissions:
+  mysterykiller.play:
+    description: Join Mystery Killer
+    default: true
+  mysterykiller.admin:
+    description: Start, stop, reload and set up events
+    default: op
+  mysterykiller.bypass:
+    description: Ignore the arena protections (for builders)
+    default: false

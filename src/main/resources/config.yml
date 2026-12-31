@@ -1,0 +1,89 @@
+# Mystery Killer - Static SMP
+# Positions are written as "x y z yaw pitch" (yaw and pitch are optional).
+# Stand where you want a position and run /event pos to get the line to paste.
+
+# Change to true once your coordinates below are filled in. Events will not start before then.
+setup-complete: false
+
+schedule:
+  enabled: true
+  interval-minutes: 60
+  warnings-seconds: [300, 60]     # server-wide notices before a scheduled event
+
+lobby:
+  world: lobby
+  spawn: "0.5 65 0.5 0 0"
+
+arena:
+  world: arena
+  spawns:                          # players are spread across these
+    - "0.5 65 0.5"
+    - "3.5 65 0.5"
+    - "-2.5 65 0.5"
+  meeting-spots:                   # where players stand during meetings
+    - "0.5 65 5.5"
+    - "2.5 65 5.5"
+    - "-1.5 65 5.5"
+  emergency-button: "0 65 8"       # a block, such as a button
+  max-radius: 0                    # 0 = off. Otherwise max distance from the first spawn.
+  keep-outsiders-out: true         # set false if the arena shares a world with normal play
+
+players:
+  minimum: 4
+  maximum: 16
+
+timings:
+  join-seconds: 30
+  round-seconds: 480
+  intermission-seconds: 10
+  discussion-seconds: 30
+  voting-seconds: 45
+  elimination-cooldown-seconds: 25
+  meeting-cooldown-seconds: 20     # after a round starts or a meeting ends
+
+rules:
+  time-limit-winner: killer        # killer or crew
+  meetings-per-player: 1
+  meeting-command-enabled: true    # /event meeting
+  elimination-range: 3.0
+  mute-chat-during-play: true
+  tasks-per-player: 3
+  # The highest matching min-players line wins.
+  killers:
+    - { min-players: 1, killers: 1 }
+    - { min-players: 10, killers: 2 }
+
+# Commands (without /) that participants may still use.
+allowed-commands: [event]
+
+# Task types:
+#   generator - right-click the block "clicks" times
+#   delivery  - right-click "pickup" to get the item, then right-click "dropoff"
+#   sequence  - press the "buttons" in the order shown to the player
+#   puzzle    - right-click the block, then click the numbers in order
+#   station   - right-click the block and stay next to it for "seconds"
+tasks:
+  generator:
+    type: generator
+    name: "Repair the generator"
+    block: "10 65 0"
+    clicks: 8
+  delivery:
+    type: delivery
+    name: "Deliver the fuel"
+    pickup: "-10 65 0"
+    dropoff: "-10 65 10"
+    item: COAL_BLOCK
+  buttons:
+    type: sequence
+    name: "Restore the circuit"
+    buttons: ["5 66 -10", "6 66 -10", "7 66 -10", "8 66 -10"]
+  puzzle:
+    type: puzzle
+    name: "Sort the data panel"
+    block: "0 65 -12"
+  scanner:
+    type: station
+    name: "Run the med scan"
+    block: "12 65 12"
+    seconds: 6
